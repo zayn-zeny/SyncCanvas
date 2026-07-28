@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent: #6965db;
+    --accent-light: #f5f3ff;
+    --accent-hover: #5855c8;
+    --ui-text: #1e1e1e;
+    --ui-muted: #6b7280;
+    --ui-border: #e5e7eb;
+    --canvas-bg: #ffffff;
+    --shadow-toolbar: 0 4px 20px rgba(105, 101, 219, 0.15), 0 1px 4px rgba(0,0,0,0.08);
+    --shadow-card: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--canvas-bg);
+    color: var(--ui-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white transition-all duration-150;
+    background: var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(105, 101, 219, 0.35);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-150;
+    border: 1.5px solid var(--ui-border);
+    color: var(--ui-text);
+    background: white;
+  }
+  .btn-secondary:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150;
+    color: var(--ui-muted);
+  }
+  .btn-ghost:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  /* Input */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-150;
+    border: 1.5px solid var(--ui-border);
+    color: var(--ui-text);
+    background: white;
+  }
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(105, 101, 219, 0.12);
+  }
+  .input-field::placeholder {
+    color: var(--ui-muted);
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl p-6;
+    border: 1px solid var(--ui-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Auth container */
+  .auth-container {
+    @apply min-h-screen flex items-center justify-center p-4;
+    background: linear-gradient(135deg, var(--accent-light) 0%, #fff 60%);
+  }
+
+  .auth-card {
+    @apply w-full max-w-md bg-white rounded-2xl p-8;
+    box-shadow: 0 8px 40px rgba(105, 101, 219, 0.12), 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid rgba(105, 101, 219, 0.1);
+  }
+}
+
+@layer utilities {
+  .font-canvas {
+    font-family: 'Kalam', var(--font-kalam, cursive);
+  }
+}
+
+/* Dot grid for canvas */
+.canvas-dot-grid {
+  background-color: white;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(105, 101, 219, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(105, 101, 219, 0.45);
+}
+
+/* Smooth transitions for panel */
+.panel-enter {
+  animation: panelSlideIn 0.18s ease-out;
+}
+
+@keyframes panelSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Tool button active state */
+.tool-btn {
+  @apply flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-150 cursor-pointer;
+  color: var(--ui-text);
+}
+.tool-btn:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.tool-btn.active {
+  background: var(--accent);
+  color: white;
+}
+.tool-btn.active:hover {
+  background: var(--accent-hover);
+  color: white;
+}
