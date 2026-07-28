@@ -46,7 +46,6 @@ export default async function BoardPage({ params }: Props) {
       userId={user.id}
       displayName={profile?.display_name || user.email?.split('@')[0] || 'User'}
       userColor={profile?.color || '#6965db'}
-      isOwner={board.owner_id === user.id}
     />
   );
 }
