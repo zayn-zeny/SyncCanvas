@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "SyncCanvas",
+  "version": "1.0.0",
+  "description": "Access and clip pages to your SyncCanvas boards from any website.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

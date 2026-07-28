@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyncCanvas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 320px;
+      min-height: 200px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #1e1e1e;
+      background: #fff;
+    }
+
+    /* Views */
+    #view-loading, #view-login, #view-app {
+      display: none;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      background: linear-gradient(135deg, #f5f3ff, #fff);
+    }
+    .header-logo {
+      width: 28px; height: 28px;
+      background: #6965db;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 14px;
+    }
+    .header-title {
+      font-weight: 700; font-size: 15px; color: #1e1e1e;
+    }
+    .header-user {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .user-badge {
+      font-size: 11px; color: #6b7280; font-weight: 500;
+    }
+
+    /* Loading */
+    #view-loading {
+      align-items: center; justify-content: center;
+      padding: 32px;
+      font-size: 12px; color: #6b7280;
+    }
+
+    /* Login form */
+    .login-body { padding: 16px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; font-weight: 600; color: #6b7280; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .field input {
+      width: 100%; padding: 8px 10px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus { border-color: #6965db; box-shadow: 0 0 0 2px rgba(105,101,219,0.12); }
+
+    .btn-primary {
+      width: 100%; padding: 9px;
+      background: #6965db; color: white;
+      border: none; border-radius: 8px;
+      font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #5855c8; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .error-text {
+      display: none; margin-top: 8px;
+      padding: 6px 10px;
+      background: #fff1f2; color: #be123c;
+      border-radius: 6px; font-size: 12px;
+    }
+
+    /* App view */
+    .app-actions { display: flex; gap: 8px; padding: 12px 16px; }
+    .btn-secondary {
+      flex: 1; padding: 8px 6px;
+      background: white; color: #6965db;
+      border: 1.5px solid #6965db;
+      border-radius: 8px;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .btn-secondary:hover { background: #f5f3ff; }
+    .btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Board list */
+    .boards-label {
+      padding: 0 16px 6px;
+      font-size: 11px; font-weight: 600;
+      color: #6b7280; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    #board-list {
+      max-height: 260px;
+      overflow-y: auto;
+      border-top: 1px solid #f3f4f6;
+    }
+    .board-item {
+      display: flex; align-items: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid #f9fafb;
+      transition: background 0.1s;
+    }
+    .board-item:hover { background: #f5f3ff; }
+    .board-name {
+      flex: 1; font-size: 13px; color: #1e1e1e;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .open-btn {
+      padding: 4px 8px;
+      background: none; border: 1px solid #e5e7eb;
+      border-radius: 6px; cursor: pointer;
+      font-size: 12px; color: #6965db;
+      transition: all 0.1s;
+    }
+    .open-btn:hover { background: #6965db; color: white; border-color: #6965db; }
+    .loading-text, .empty-text { padding: 20px; text-align: center; color: #9ca3af; font-size: 12px; }
+
+    /* Sign out */
+    .signout-row {
+      padding: 10px 16px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .btn-ghost {
+      font-size: 11px; color: #9ca3af; background: none;
+      border: none; cursor: pointer; text-decoration: underline;
+    }
+    .btn-ghost:hover { color: #be123c; }
+  </style>
+</head>
+<body>
+  <!-- Loading -->
+  <div id="view-loading">
+    <p>Loading…</p>
+  </div>
+
+  <!-- Login -->
+  <div id="view-login">
+    <div class="header">
+      <div class="header-logo">S</div>
+      <span class="header-title">SyncCanvas</span>
+    </div>
+    <div class="login-body">
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Your password" required autocomplete="current-password" />
+        </div>
+        <button id="login-submit" type="submit" class="btn-primary">Sign in</button>
+        <div id="login-error" class="error-text"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="view-app">
+    <div class="header">
+      <div class="header-logo">S</div>
+      <span class="header-title">SyncCanvas</span>
+      <div class="header-user">
+        <span class="user-badge" id="user-name"></span>
+      </div>
+    </div>
+
+    <div class="app-actions">
+      <button id="new-board-btn" class="btn-secondary">+ New board</button>
+      <button id="clip-btn" class="btn-secondary">📎 Clip page</button>
+    </div>
+
+    <p class="boards-label">Your boards</p>
+    <div id="board-list"></div>
+
+    <div class="signout-row">
+      <button id="signout-btn" class="btn-ghost">Sign out</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

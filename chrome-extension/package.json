@@ -1,0 +1,20 @@
+{
+  "name": "synccanvas-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for SyncCanvas",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/popup.ts --bundle --outfile=dist/popup.js --platform=browser --target=chrome100 --format=iife --minify",
+    "dev": "esbuild src/popup.ts --bundle --outfile=dist/popup.js --platform=browser --target=chrome100 --format=iife --watch",
+    "copy-html": "node -e \"require('fs').copyFileSync('popup.html','dist/popup.html'); require('fs').copyFileSync('manifest.json','dist/manifest.json');\"",
+    "dist": "npm run build && npm run copy-html"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0",
+    "@types/chrome": "^0.0.268"
+  }
+}

@@ -1,0 +1,27 @@
+# Secrets — never commit these
+web/.env.local
+mobile/.env
+desktop/.env
+
+# Node
+**/node_modules/
+**/.next/
+**/dist/
+**/.turbo/
+
+# Expo
+**/android/
+**/ios/
+**/.expo/
+**/expo-temp/
+
+# Tauri
+desktop/src-tauri/target/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# TypeScript
+*.tsbuildinfo
