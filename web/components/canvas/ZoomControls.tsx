@@ -1,6 +1,6 @@
 'use client';
 
-import { Minus, Plus, Maximize } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 
 interface ZoomControlsProps {
   zoom: number;

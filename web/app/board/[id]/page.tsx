@@ -7,7 +7,7 @@ interface Props {
   params: { id: string };
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Board — SyncCanvas`,
     description: 'Collaborative whiteboard',

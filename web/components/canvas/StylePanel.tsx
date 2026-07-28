@@ -1,7 +1,7 @@
 'use client';
 
 import type { CanvasElement } from '@/lib/types';
-import { Copy, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
+import { Copy, Trash2 } from 'lucide-react';
 
 interface StylePanelProps {
   defaults: {

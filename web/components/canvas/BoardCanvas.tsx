@@ -186,7 +186,6 @@ interface BoardCanvasProps {
   userId: string;
   displayName: string;
   userColor: string;
-  isOwner: boolean;
 }
 
 // ──────────────────────────────────────────────────────────────
@@ -199,7 +198,6 @@ export default function BoardCanvas({
   userId,
   displayName,
   userColor,
-  isOwner,
 }: BoardCanvasProps) {
   const router = useRouter();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -216,7 +214,7 @@ export default function BoardCanvas({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [presence, setPresence] = useState<Map<string, BoardPresence>>(new Map());
   const [shareTooltip, setShareTooltip] = useState(false);
-  const [boardNameState, setBoardNameState] = useState(boardName);
+  const [boardNameState] = useState(boardName);
 
   // Drawing state (refs to avoid stale closures)
   const isDrawingRef = useRef(false);
@@ -415,7 +413,7 @@ export default function BoardCanvas({
         payload: { element: el },
       });
     },
-    [supabase, boardId]
+    []
   );
 
   // ── Commit element ──
@@ -585,11 +583,11 @@ export default function BoardCanvas({
       // Trigger re-render
       setElements((prev) => new Map(prev));
     },
-    [activeTool, selectedId, getCanvasPos, supabase, boardId, userId, displayName, userColor]
+    [activeTool, selectedId, getCanvasPos, userId, displayName, userColor]
   );
 
   const handleMouseUp = useCallback(
-    (_e: React.MouseEvent) => {
+    () => {
       isPanningRef.current = false;
       panStartRef.current = null;
 
